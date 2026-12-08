@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELECTRO PC — Gaming Store & Hardware Maroc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-red: #ff003c;
+      --neon-red-glow: rgba(255, 0, 60, 0.45);
+      --neon-purple: #8b5cf6;
+      --neon-cyan: #00f0ff;
+      --bg-void: #07080c;
+      --bg-panel: #0e1118;
+      --bg-card: #131722;
+      --bg-input: #1a202e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #232a3b;
+      --success: #00ff88;
+      --gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 0, 60, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 35%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .logo, .price-tag {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .rgb-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #ff003c, #ff8a00, #00ff88, #00f0ff, #8b5cf6, #ff003c);
+      background-size: 300% 100%;
+      animation: rgbFlow 4s linear infinite;
+    }
+
+    @keyframes rgbFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    @keyframes rgbCardBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .top-bar {
+      background: #040508;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar span strong { color: var(--neon-red); }
+
+    .top-links { display: flex; gap: 15px; }
+
+    .top-links button {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .top-links button:hover {
+      color: var(--neon-red);
+      text-shadow: 0 0 8px var(--neon-red-glow);
+    }
+
+    header {
+      background: rgba(9, 11, 17, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 0 12px rgba(255, 0, 60, 0.4);
+    }
+
+    .logo .bolt {
+      background: var(--neon-red);
+      color: #fff;
+      padding: 3px 9px;
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      font-size: 18px;
+      box-shadow: 0 0 15px var(--neon-red-glow);
+    }
+
+    .logo span { color: var(--neon-red); }
+
+    .search-wrapper {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 10px 15px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      outline: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .search-wrapper button {
+      background: var(--neon-red);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cyber-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.25s;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .cyber-btn:hover {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 12px var(--neon-red-glow);
+    }
+
+    .badge-count {
+      background: var(--neon-red);
+      color: #fff;
+      padding: 0 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-bar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 5%;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .cat-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--neon-red);
+      border-color: var(--neon-red);
+      color: #fff;
+      box-shadow: 0 0 12px var(--neon-red-glow);
+    }
+
+    /* Horizontal Hardware Options Strip */
+    .brand-strip-section {
+      padding: 20px 5% 8px;
+    }
+
+    .brand-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .brand-strip-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .strip-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .arrow-btn:hover {
+      border-color: var(--neon-red);
+      color: var(--neon-red);
+    }
+
+    .brand-cards-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 8px;
+    }
+
+    .brand-cards-track::-webkit-scrollbar { height: 6px; }
+    .brand-cards-track::-webkit-scrollbar-thumb {
+      background: #273046;
+      border-radius: 999px;
+    }
+
+    .hw-option-banner {
+      min-width: 340px;
+      max-width: 380px;
+      flex: 1 0 340px;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .hw-option-banner:hover {
+      transform: translateY(-3px);
+      border-color: var(--neon-red);
+      box-shadow: 0 8px 22px rgba(255, 0, 60, 0.2);
+    }
+
+    .hw-banner-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hw-banner-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .hw-banner-sub {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .hw-banner-desc {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .hw-banner-cta {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ff6b8b;
+    }
+
+    .hw-banner-thumb {
+      width: 122px;
+      height: 104px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #090b10;
+      flex-shrink: 0;
+    }
+
+    .main-container { padding: 14px 5% 60px; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar h2 {
+      font-size: 20px;
+      border-left: 4px solid var(--neon-red);
+      padding-left: 12px;
+      text-transform: uppercase;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .sort-select {
+      background: var(--bg-card);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      outline: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 20px;
+    }
+
+    /* RGB Glowing Frame Around Every Product Card */
+    .product-card {
+      background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(125deg, #ff003c, #ff8a00, #00ff88, #00f0ff, #8b5cf6, #ff003c) border-box;
+      background-size: 100% 100%, 320% 320%;
+      animation: rgbCardBorder 6s ease infinite;
+      border: 2px solid transparent;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+      box-shadow:
+        0 0 12px rgba(255, 0, 60, 0.22),
+        0 0 18px rgba(0, 240, 255, 0.14);
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 0 18px rgba(255, 0, 60, 0.45),
+        0 0 24px rgba(0, 240, 255, 0.28),
+        0 0 28px rgba(139, 92, 246, 0.25);
+    }
+
+    .promo-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--neon-red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      z-index: 2;
+      box-shadow: 0 0 10px var(--neon-red-glow);
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(7, 8, 12, 0.85);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      z-index: 2;
+      transition: 0.2s;
+    }
+
+    .wish-btn:hover, .wish-btn.active {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 10px var(--neon-red-glow);
+    }
+
+    .admin-card-actions {
+      display: none;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    body.admin-mode .admin-card-actions { display: flex; }
+
+    .mini-btn {
+      flex: 1;
+      padding: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .img-box {
+      background: #0d1018;
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: inset 0 0 10px rgba(255, 0, 60, 0.12);
+      padding: 6px;
+      margin-bottom: 12px;
+      position: relative;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 4px;
+      cursor: pointer;
+      display: block;
+      transition: transform 0.25s;
+    }
+
+    .product-card:hover .product-img { transform: scale(1.03); }
+
+    .pick-img-btn {
+      margin-top: 6px;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px dashed var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pick-img-btn:hover {
+      background: rgba(0, 240, 255, 0.12);
+    }
+
+    .prod-cat {
+      font-size: 12px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .prod-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      min-height: 38px;
+      cursor: pointer;
+    }
+
+    .prod-title:hover { color: var(--neon-red); }
+
+    .prod-specs {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .stars-txt { color: var(--gold); letter-spacing: 1px; font-size: 14px; }
+    .rating-val { color: #fff; font-weight: 800; }
+    .rating-cnt { color: var(--text-muted); font-size: 12px; }
+
+    .stock-status {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .current-price { font-size: 18px; font-weight: 900; color: #fff; }
+    .old-price { font-size: 13px; color: var(--text-muted); text-decoration: line-through; }
+
+    .card-btns { display: flex; gap: 6px; }
+
+    .add-cart-btn {
+      flex: 1;
+      background: linear-gradient(90deg, var(--neon-red), #c8002f);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .add-cart-btn:hover {
+      box-shadow: 0 0 15px var(--neon-red-glow);
+      filter: brightness(1.1);
+    }
+
+    .view-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 0 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .view-btn:hover { border-color: var(--neon-cyan); }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 8, 0.86);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      justify-content: flex-end;
+    }
+
+    .overlay.center-modal {
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .drawer {
+      background: var(--bg-panel);
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 2px solid var(--neon-red);
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      border: 1px solid var(--neon-red);
+      box-shadow: 0 0 30px rgba(255, 0, 60, 0.25);
+      padding: 24px;
+      overflow-y: auto;
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 15px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .cart-list {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .whatsapp-order-btn {
+      width: 100%;
+      background: #00ff88;
+      color: #040508;
+      border: none;
+      padding: 12px;
+      font-weight: 900;
+      font-size: 15px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--neon-cyan);
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      outline: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--neon-red);
+      color: #fff;
+      font-weight: 800;
+      padding: 12px 20px;
+      font-size: 14px;
+      display: none;
+      z-index: 500;
+      box-shadow: 0 0 20px var(--neon-red-glow);
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    footer {
+      background: #040508;
+      border-top: 1px solid var(--border);
+      padding: 35px 5% 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .footer-grid h4 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0;
+    }
+
+    .footer-links button:hover { color: var(--neon-red); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <input type="file" id="quickReplaceFileInput" accept="image/*" style="display:none;" />
+
+  <div class="top-bar">
+    <span>⚡ <strong>ELECTRO PC</strong> — ESPORTS & GAMING HARDWARE MAROC</span>
+    <div class="top-links">
+      <button onclick="filterPromoOnly()">🔥 PROMOS</button>
+      <button onclick="openInfoModal('livraison')">🚚 LIVRAISON</button>
+      <button onclick="openInfoModal('garantie')">🛡️ GARANTIE</button>
+      <button onclick="openInfoModal('contact')">📞 CONTACT</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo" onclick="resetView()">
+      <div class="bolt">⚡</div>
+      ELECTRO<span>PC</span>
+    </div>
+
+    <div class="search-wrapper">
+      <input type="text" id="searchInput" placeholder="Rechercher RTX 4060, Ryzen, Boîtier RGB..." onkeyup="applyFilters()" />
+      <button onclick="applyFilters()">🔍</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="cyber-btn" onclick="forceReloadCatalogImages()" title="Charger les nouvelles images">
+        🔄 الصور
+      </button>
+      <button class="cyber-btn" onclick="toggleDrawer('wishOverlay')">
+        ❤️ <span class="badge-count" id="wishCount">0</span>
+      </button>
+      <button class="cyber-btn" onclick="toggleAdminMode()" id="adminToggleBtn">
+        ⚙️ Admin
+      </button>
+      <button class="cyber-btn" onclick="toggleDrawer('cartOverlay')">
+        🛒 Panier <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+  <div class="rgb-bar"></div>
+
+  <nav class="nav-bar" id="categoryNav">
+    <button class="cat-btn active" onclick="selectCategory('ALL', this)">Tous</button>
+    <button class="cat-btn" onclick="selectCategory('PC Gamer', this)">PC Gamer</button>
+    <button class="cat-btn" onclick="selectCategory('Boîtiers', this)">Boîtiers RGB</button>
+    <button class="cat-btn" onclick="selectCategory('Cartes Graphiques', this)">Cartes Graphiques</button>
+    <button class="cat-btn" onclick="selectCategory('Processeurs', this)">Processeurs</button>
+    <button class="cat-btn" onclick="selectCategory('Cartes Mères', this)">Cartes Mères</button>
+    <button class="cat-btn" onclick="selectCategory('RAM & SSD', this)">RAM & SSD</button>
+    <button class="cat-btn" onclick="selectCategory('Alimentation', this)">Alimentation</button>
+    <button class="cat-btn" onclick="selectCategory('Écrans', this)">Écrans 180Hz+</button>
+    <button class="cat-btn" onclick="selectCategory('Périphériques', this)">Périphériques</button>
+  </nav>
+
+  <!-- Horizontal Hardware Options Strip -->
+  <section class="brand-strip-section" id="hwOptionsStrip">
+    <div class="brand-strip-head">
+      <h2>Nos catégories & options PC Gamer</h2>
+      <div class="strip-arrows">
+        <button class="arrow-btn" onclick="scrollBrandTrack(-360)" title="Précédent">‹</button>
+        <button class="arrow-btn" onclick="scrollBrandTrack(360)" title="Suivant">›</button>
+      </div>
+    </div>
+    <div class="brand-cards-track" id="brandCardsTrack"></div>
+  </section>
+
+  <!-- Main Products Area -->
+  <main class="main-container" id="productsSection">
+    <div class="toolbar">
+      <h2 id="sectionHeading">Catalogue Gaming</h2>
+      <div class="toolbar-controls">
+        <button class="cyber-btn" id="openAddModalBtn" style="display:none; background:var(--success); border:none; color:#000;" onclick="openProductForm()">
+          + Ajouter Produit
+        </button>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="default">Trier : Défaut</option>
+          <option value="price-asc">Prix : Croissant (DH)</option>
+          <option value="price-desc">Prix : Décroissant (DH)</option>
+          <option value="rating-desc">Mieux notés (★)</option>
+          <option value="promo">Promotions uniquement</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="cartOverlay">
+    <div class="drawer">
+      <div>
+        <div class="drawer-header">
+          <h3>🛒 MON PANIER</h3>
+          <button class="close-btn" onclick="toggleDrawer('cartOverlay')">✕</button>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+      </div>
+
+      <div>
+        <div class="form-group">
+          <input type="text" id="clientName" placeholder="Votre Nom Complet" style="margin-bottom:8px;">
+          <input type="text" id="clientCity" placeholder="Votre Ville (Fès, Casa, Rabat...)">
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:900; padding-top:10px; border-top:1px solid var(--border);">
+          <span>TOTAL :</span>
+          <span id="cartTotal" class="price-tag" style="color:var(--neon-red);">0 DH</span>
+        </div>
+        <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">
+          COMMANDER SUR WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="overlay" id="wishOverlay">
+    <div class="drawer">
+      <div>
+        <div class="drawer-header">
+          <h3>❤️ MES FAVORIS</h3>
+          <button class="close-btn" onclick="toggleDrawer('wishOverlay')">✕</button>
+        </div>
+        <div class="cart-list" id="wishList"></div>
+      </div>
+      <button class="cyber-btn" style="width:100%; justify-content:center;" onclick="toggleDrawer('wishOverlay')">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Admin Add/Edit Product Drawer -->
+  <div class="overlay" id="adminOverlay">
+    <div class="drawer">
+      <div>
+        <div class="drawer-header">
+          <h3 id="adminFormTitle">➕ NOUVEAU PRODUIT</h3>
+          <button class="close-btn" onclick="toggleDrawer('adminOverlay')">✕</button>
+        </div>
+        <form onsubmit="saveProductForm(event)">
+          <input type="hidden" id="editProdId" />
+          <div class="form-group">
+            <label>Nom du produit</label>
+            <input type="text" id="pName" required placeholder="Ex: Boîtier MSI MAG FORGE 120A" />
+          </div>
+          <div class="form-group">
+            <label>Catégorie</label>
+            <select id="pCat">
+              <option value="PC Gamer">PC Gamer</option>
+              <option value="Boîtiers">Boîtiers</option>
+              <option value="Cartes Graphiques">Cartes Graphiques</option>
+              <option value="Processeurs">Processeurs</option>
+              <option value="Cartes Mères">Cartes Mères</option>
+              <option value="RAM & SSD">RAM & SSD</option>
+              <option value="Alimentation">Alimentation</option>
+              <option value="Écrans">Écrans</option>
+              <option value="Périphériques">Périphériques</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Caractéristiques courtes</label>
+            <input type="text" id="pSpecs" required placeholder="Ex: ATX / 6 Ventilateurs ARGB" />
+          </div>
+          <div class="form-group">
+            <label>Description détaillée</label>
+            <textarea id="pDesc" rows="3" placeholder="Détails techniques..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Note sur 5 (Ex: 4.9)</label>
+            <input type="number" step="0.1" min="1" max="5" id="pRating" value="4.8" />
+          </div>
+          <div class="form-group">
+            <label>Prix actuel (DH)</label>
+            <input type="number" id="pPrice" required placeholder="Ex: 549" />
+          </div>
+          <div class="form-group">
+            <label>Ancien prix barré (Optionnel)</label>
+            <input type="number" id="pOldPrice" placeholder="Ex: 650" />
+          </div>
+          <div class="form-group">
+            <label>Image locale (PC / Téléphone)</label>
+            <input type="file" id="pImageFile" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label>Ou lien URL image</label>
+            <input type="url" id="pImageUrl" placeholder="https://..." />
+          </div>
+          <button type="submit" class="add-cart-btn" style="margin-top:8px;">ENREGISTRER</button>
+        </form>
+      </div>
+      <button onclick="resetCatalog()" style="background:none; border:1px solid var(--border); color:var(--text-muted); padding:8px; cursor:pointer; margin-top:15px;">
+        Réinitialiser le catalogue par défaut
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="overlay center-modal" id="quickViewOverlay" onclick="if(event.target===this) toggleDrawer('quickViewOverlay')">
+    <div class="modal-box" id="quickViewContent"></div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="overlay center-modal" id="infoOverlay" onclick="if(event.target===this) toggleDrawer('infoOverlay')">
+    <div class="modal-box" id="infoModalContent"></div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>⚡ ELECTRO PC</h4>
+        <p>Spécialiste marocain du matériel Gaming, PC sur mesure, boîtiers RGB et composants haute performance.</p>
+      </div>
+      <div>
+        <h4>NAVIGATION</h4>
+        <ul class="footer-links">
+          <li><button onclick="resetView()">Catalogue Gaming</button></li>
+          <li><button onclick="filterPromoOnly()">Promotions & Deals</button></li>
+          <li><button onclick="document.getElementById('hwOptionsStrip').scrollIntoView()">Catégories PC Gamer</button></li>
+          <li><button onclick="toggleDrawer('cartOverlay')">Mon Panier</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>SERVICES</h4>
+        <ul class="footer-links">
+          <li><button onclick="openInfoModal('livraison')">Livraison Express Maroc</button></li>
+          <li><button onclick="openInfoModal('garantie')">Garantie & SAV</button></li>
+          <li><button onclick="openInfoModal('contact')">Support WhatsApp</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 ELECTRO PC MAROC — POWERED FOR GAMERS.
+    </div>
+  </footer>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const WHATSAPP_PHONE = "212600000000";
+    const CATALOG_VERSION = "v5_rgb_cards";
+
+    const hwOptionBanners = [
+      {
+        brand: "Card Graphic",
+        sub: "BOUTIQUE GPU GAMING",
+        desc: "RTX & Radeon haute FPS",
+        category: "Cartes Graphiques",
+        bg: "linear-gradient(120deg, #1b1811 0%, #2a210f 100%)",
+        img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        brand: "Processor",
+        sub: "BOUTIQUE CPU GAMING",
+        desc: "Ryzen & Core haute vitesse",
+        category: "Processeurs",
+        bg: "linear-gradient(120deg, #12151f 0%, #1c2233 100%)",
+        img: "https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        brand: "Carte Mère",
+        sub: "BOUTIQUE MOTHERBOARD",
+        desc: "B550, B650 & B760 Gaming",
+        category: "Cartes Mères",
+        bg: "linear-gradient(120deg, #171222 0%, #241936 100%)",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        brand: "Boîtiers RGB",
+        sub: "BOUTIQUE CHÂSSIS PC",
+        desc: "Airflow & verre trempé",
+        category: "Boîtiers",
+        bg: "linear-gradient(120deg, #1a1216 0%, #2b1720 100%)",
+        img: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const defaultProducts = [
+      {
+        id: 101,
+        name: "Boîtier MSI MAG FORGE 120A AIRFLOW",
+        category: "Boîtiers",
+        specs: "ATX / Micro-ATX • 6 Ventilateurs Auto-RGB • Verre trempé",
+        desc: "Boîtier moyen tour orienté flux d'air (Airflow) équipé de 6 ventilateurs Auto-RGB de 120mm et panneau latéral en verre trempé.",
+        price: 549,
+        oldPrice: 649,
+        rating: 4.9,
+        reviews: 48,
+        img: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 102,
+        name: "Boîtier Antec VX310 ARGB Noir",
+        category: "Boîtiers",
+        specs: "ATX • 3 Ventilateurs ARGB • Façade Mesh haute ventilation",
+        desc: "Boîtier gaming compact avec façade mesh haute ventilation et 3 ventilateurs ARGB préinstallés.",
+        price: 299,
+        oldPrice: 360,
+        rating: 4.6,
+        reviews: 31,
+        img: "https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 103,
+        name: "Boîtier Lian Li O11 Dynamic Mini Flow",
+        category: "Boîtiers",
+        specs: "Design Panoramique Double Verre • Support Watercooling 360mm",
+        desc: "Châssis modulaire haut de gamme avec vue panoramique sans pilier avant et conception double chambre.",
+        price: 1099,
+        oldPrice: null,
+        rating: 5.0,
+        reviews: 27,
+        img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 104,
+        name: "MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC",
+        category: "Cartes Graphiques",
+        specs: "8 Go GDDR6 • DLSS 3 • Ray Tracing • PCIe 4.0",
+        desc: "Carte graphique NVIDIA Ada Lovelace idéale pour le gaming Ultra avec DLSS 3 et double ventilateur TORX Fan 4.0.",
+        price: 3490,
+        oldPrice: 3790,
+        rating: 4.8,
+        reviews: 64,
+        img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 105,
+        name: "AMD Ryzen 5 5600 (3.5 GHz / 4.4 GHz)",
+        category: "Processeurs",
+        specs: "6 Cœurs / 12 Threads • Socket AM4 • Ventirad Wraith Stealth",
+        desc: "Processeur 6 cœurs Zen 3 offrant d'excellentes performances en gaming compétitif.",
+        price: 1290,
+        oldPrice: 1450,
+        rating: 4.9,
+        reviews: 92,
+        img: "https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 106,
+        name: "Carte Mère MSI B550M PRO-VDH WIFI",
+        category: "Cartes Mères",
+        specs: "Socket AM4 • Micro-ATX • DDR4 • Wi-Fi & Bluetooth intégrés",
+        desc: "Carte mère gaming fiable avec double slot M.2, Wi-Fi intégré et refroidissement VRM optimisé.",
+        price: 1190,
+        oldPrice: null,
+        rating: 4.8,
+        reviews: 39,
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 107,
+        name: "RAM Corsair Vengeance LPX 16GB (2x8GB) DDR4",
+        category: "RAM & SSD",
+        specs: "3200 MHz • CL16 • Dissipateur aluminium noir",
+        desc: "Kit mémoire haute fréquence 3200 MHz conçu pour la stabilité en jeu.",
+        price: 449,
+        oldPrice: 520,
+        rating: 4.7,
+        reviews: 55,
+        img: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 108,
+        name: "Alimentation MSI MAG A650BN 650W 80+ Bronze",
+        category: "Alimentation",
+        specs: "650 Watts • Certifiée 80 PLUS Bronze • Ventilateur 120mm",
+        desc: "Alimentation 650W certifiée 80+ Bronze avec protections électriques complètes.",
+        price: 599,
+        oldPrice: 690,
+        rating: 4.9,
+        reviews: 73,
+        img: "https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 109,
+        name: "PC Gamer ELECTRO STORM - Ryzen 5 / RTX 4060",
+        category: "PC Gamer",
+        specs: "Ryzen 5 5600 • RTX 4060 8G • 16GB RAM • SSD NVMe 512GB",
+        desc: "Configuration complète assemblée et testée par ELECTRO PC, prête à jouer immédiatement.",
+        price: 7890,
+        oldPrice: 8490,
+        rating: 5.0,
+        reviews: 41,
+        img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 110,
+        name: "Écran Gaming 24\" IPS 180Hz 1ms Full HD",
+        category: "Écrans",
+        specs: "1920x1080 • 180Hz • FreeSync / G-Sync Compatible • HDMI/DP",
+        desc: "Moniteur Esports Fast IPS 180Hz 1ms pour une fluidité maximale.",
+        price: 1490,
+        oldPrice: 1750,
+        rating: 4.8,
+        reviews: 36,
+        img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    if (localStorage.getItem('electropc_version') !== CATALOG_VERSION) {
+      localStorage.setItem('electropc_products', JSON.stringify(defaultProducts));
+      localStorage.setItem('electropc_version', CATALOG_VERSION);
+    }
+
+    let products = JSON.parse(localStorage.getItem('electropc_products')) || defaultProducts;
+    let cart = JSON.parse(localStorage.getItem('electropc_cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('electropc_wish')) || [];
+    let selectedCategory = 'ALL';
+    let adminActive = false;
+    let replacingProductId = null;
+
+    function forceReloadCatalogImages() {
+      products = defaultProducts.map(p => ({ ...p }));
+      localStorage.setItem('electropc_products', JSON.stringify(products));
+      localStorage.setItem('electropc_version', CATALOG_VERSION);
+      renderHwOptionBanners();
+      applyFilters();
+      showToast("تم تحديث صور الأقسام والمنتجات ✔");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.innerText = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function saveData() {
+      localStorage.setItem('electropc_products', JSON.stringify(products));
+      localStorage.setItem('electropc_cart', JSON.stringify(cart));
+      localStorage.setItem('electropc_wish', JSON.stringify(wishlist));
+    }
+
+    function renderStars(rating = 4.8) {
+      const full = Math.max(1, Math.min(5, Math.round(Number(rating) || 4.8)));
+      return '★'.repeat(full) + '☆'.repeat(5 - full);
+    }
+
+    function scrollBrandTrack(delta) {
+      const track = document.getElementById('brandCardsTrack');
+      if (track) track.scrollLeft += delta;
+    }
+
+    function renderHwOptionBanners() {
+      const track = document.getElementById('brandCardsTrack');
+      track.innerHTML = hwOptionBanners.map(item => `
+        <div class="hw-option-banner" style="background:${item.bg};" onclick="filterByBannerCategory('${item.category}')">
+          <div class="hw-banner-text">
+            <div class="hw-banner-brand">${item.brand}</div>
+            <div class="hw-banner-sub">${item.sub}</div>
+            <div class="hw-banner-desc">${item.desc}</div>
+            <span class="hw-banner-cta">Découvrir ›</span>
+          </div>
+          <img class="hw-banner-thumb" src="${item.img}" alt="${item.brand}" loading="lazy">
+        </div>
+      `).join('');
+    }
+
+    function filterByBannerCategory(cat) {
+      const targetBtn = Array.from(document.querySelectorAll('.cat-btn')).find(b => b.textContent.trim().toLowerCase().includes(cat.toLowerCase().split(' ')[0]));
+      selectCategory(cat, targetBtn || null);
+      document.getElementById('productsSection').scrollIntoView();
+    }
+
+    function triggerQuickImageReplace(prodId) {
+      replacingProductId = prodId;
+      document.getElementById('quickReplaceFileInput').click();
+    }
+
+    document.getElementById('quickReplaceFileInput').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || replacingProductId === null) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const idx = products.findIndex(p => p.id === replacingProductId);
+        if (idx > -1) {
+          products[idx].img = ev.target.result;
+          saveData();
+          applyFilters();
+          showToast("تم تغيير صورة المنتج بنجاح ✔");
+        }
+        replacingProductId = null;
+        e.target.value = "";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function renderProducts(list) {
+      const grid = document.getElementById('productsGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:40px;">Aucun produit trouvé.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isWished = wishlist.includes(p.id);
+        const ratingVal = Number(p.rating || 4.8).toFixed(1);
+        const reviewsCount = p.reviews || 18;
+        return `
+        <div class="product-card">
+          ${p.oldPrice ? `<span class="promo-tag">PROMO</span>` : ''}
+          <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWish(${p.id})" title="Favoris">
+            ${isWished ? '❤️' : '🤍'}
+          </button>
+
+          <div class="admin-card-actions">
+            <button class="mini-btn" style="background:#f59e0b; color:#000;" onclick="openProductForm(${p.id})">✏️ Modifier</button>
+            <button class="mini-btn" style="background:var(--neon-red); color:#fff;" onclick="deleteProduct(${p.id})">🗑️ Suppr.</button>
+          </div>
+
+          <div>
+            <div class="img-box">
+              <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy" onclick="openQuickView(${p.id})">
+              <button class="pick-img-btn" onclick="triggerQuickImageReplace(${p.id})">📷 تغيير الصورة من الجهاز</button>
+            </div>
+            <div class="prod-cat">${p.category}</div>
+            <h3 class="prod-title" onclick="openQuickView(${p.id})">${p.name}</h3>
+            <p class="prod-specs">${p.specs}</p>
+            <div class="rating-row">
+              <span class="stars-txt">${renderStars(ratingVal)}</span>
+              <span class="rating-val">${ratingVal}</span>
+              <span class="rating-cnt">(${reviewsCount} avis)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="stock-status">⚡ En stock</div>
+            <div class="price-row">
+              <span class="current-price price-tag">${p.price.toLocaleString()} DH</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString()} DH</span>` : ''}
+            </div>
+            <div class="card-btns">
+              <button class="add-cart-btn" onclick="addToCart(${p.id})">+ PANIER</button>
+              <button class="view-btn" onclick="openQuickView(${p.id})" title="Détails">👁️</button>
+            </div>
+          </div>
+        </div>
+      `}).join('');
+    }
+
+    function selectCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('sectionHeading').innerText = cat === 'ALL' ? 'Catalogue Gaming' : cat;
+      applyFilters();
+    }
+
+    function resetView() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'default';
+      selectCategory('ALL', document.querySelector('.cat-btn'));
+    }
+
+    function filterPromoOnly() {
+      document.getElementById('sortSelect').value = 'promo';
+      selectCategory('ALL', document.querySelector('.cat-btn'));
+      document.getElementById('sectionHeading').innerText = '🔥 Offres & Promotions';
+      document.getElementById('productsSection').scrollIntoView();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = products.filter(p => {
+        const matchCat = selectedCategory === 'ALL' || p.category === selectedCategory;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.specs.toLowerCase().includes(query);
+        const matchPromo = sortBy !== 'promo' || (p.oldPrice && p.oldPrice > p.price);
+        return matchCat && matchSearch && matchPromo;
+      });
+
+      if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'rating-desc') filtered.sort((a, b) => (b.rating || 4.8) - (a.rating || 4.8));
+
+      renderProducts(filtered);
+    }
+
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const ratingVal = Number(p.rating || 4.8).toFixed(1);
+      const reviewsCount = p.reviews || 18;
+      document.getElementById('quickViewContent').innerHTML = `
+        <div class="drawer-header">
+          <h3>SPÉCIFICATIONS</h3>
+          <button class="close-btn" onclick="toggleDrawer('quickViewOverlay')">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:20px; align-items:center;">
+          <div class="img-box" style="margin:0;">
+            <img src="${p.img}" style="width:100%; height:220px; object-fit:cover; border-radius:4px;">
+          </div>
+          <div>
+            <span class="prod-cat">${p.category}</span>
+            <h2 style="font-size:18px; margin:6px 0;">${p.name}</h2>
+            <div class="rating-row">
+              <span class="stars-txt">${renderStars(ratingVal)}</span>
+              <span class="rating-val">${ratingVal} / 5</span>
+              <span class="rating-cnt">(${reviewsCount} avis clients)</span>
+            </div>
+            <div class="stock-status">⚡ Disponible - Livraison 24/48h</div>
+            <p style="color:var(--text-muted); font-size:14px; margin:12px 0;">${p.desc || p.specs}</p>
+            <div class="price-row">
+              <span class="current-price price-tag" style="font-size:22px;">${p.price.toLocaleString()} DH</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString()} DH</span>` : ''}
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(${p.id}); toggleDrawer('quickViewOverlay');">
+              🛒 AJOUTER AU PANIER
+            </button>
+          </div>
+        </div>
+      `;
+      toggleDrawer('quickViewOverlay');
+    }
+
+    function toggleWish(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(w => w !== id);
+        showToast("Retiré des favoris");
+      } else {
+        wishlist.push(id);
+        showToast("Ajouté aux favoris ❤️");
+      }
+      saveData();
+      updateWishUI();
+      applyFilters();
+    }
+
+    function updateWishUI() {
+      document.getElementById('wishCount').innerText = wishlist.length;
+      const listEl = document.getElementById('wishList');
+      const wishedProducts = products.filter(p => wishlist.includes(p.id));
+      if (wishedProducts.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); text-align:center; margin-top:40px;">Aucun favori enregistré.</p>`;
+      } else {
+        listEl.innerHTML = wishedProducts.map(p => `
+          <div class="cart-item">
+            <div style="flex:1;">
+              <div style="font-weight:700;">${p.name}</div>
+              <div style="color:var(--neon-red); font-weight:700;">${p.price.toLocaleString()} DH</div>
+            </div>
+            <button class="cyber-btn" onclick="addToCart(${p.id})">+ Panier</button>
+            <button onclick="toggleWish(${p.id})" style="background:none; border:none; color:#94a3b8; cursor:pointer;">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      saveData();
+      updateCartUI();
+      showToast("Ajouté au panier ⚡");
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveData();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').innerText = totalItems;
+
+      const listEl = document.getElementById('cartList');
+      let totalDH = 0;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); text-align:center; margin-top:40px;">Votre panier est vide.</p>`;
+      } else {
+        listEl.innerHTML = cart.map((item, idx) => {
+          totalDH += item.price * item.qty;
+          return `
+            <div class="cart-item">
+              <div style="flex:1;">
+                <div style="font-weight:700;">${item.name}</div>
+                <div style="color:var(--neon-red); font-weight:700;">${item.price.toLocaleString()} DH</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button onclick="changeQty(${idx}, -1)" style="width:24px; height:24px; background:var(--bg-input); border:1px solid var(--border); color:#fff; cursor:pointer;">-</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty(${idx}, 1)" style="width:24px; height:24px; background:var(--bg-input); border:1px solid var(--border); color:#fff; cursor:pointer;">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cartTotal').innerText = totalDH.toLocaleString() + ' DH';
+    }
+
+    function openInfoModal(type) {
+      const content = {
+        livraison: `
+          <div class="drawer-header"><h3>🚚 LIVRAISON AU MAROC</h3><button class="close-btn" onclick="toggleDrawer('infoOverlay')">✕</button></div>
+          <p style="color:var(--text-muted); font-size:15px;">• <strong>Fès :</strong> Livraison express le jour même.<br><br>
+          • <strong>Tout le Maroc (Casablanca, Rabat, Tanger, Marrakech...) :</strong> Expédition rapide 24h/48h.<br><br>
+          • <strong>Paiement :</strong> Cash à la livraison après vérification.</p>
+        `,
+        garantie: `
+          <div class="drawer-header"><h3>🛡️ GARANTIE & TESTS</h3><button class="close-btn" onclick="toggleDrawer('infoOverlay')">✕</button></div>
+          <p style="color:var(--text-muted); font-size:15px;">• Tous nos composants neufs sont garantis <strong>12 à 24 mois</strong>.<br><br>
+          • Montage professionnel et tests de performance avant expédition.</p>
+        `,
+        contact: `
+          <div class="drawer-header"><h3>📞 CONTACT ELECTRO PC</h3><button class="close-btn" onclick="toggleDrawer('infoOverlay')">✕</button></div>
+          <p style="color:var(--text-muted); font-size:15px;">• <strong>WhatsApp Direct :</strong> +${WHATSAPP_PHONE}<br><br>
+          • <strong>Disponibilité :</strong> Lundi au Samedi (09h30 - 20h00).</p>
+        `
+      };
+      document.getElementById('infoModalContent').innerHTML = content[type];
+      toggleDrawer('infoOverlay');
+    }
+
+    function toggleDrawer(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function toggleAdminMode() {
+      if (!adminActive) {
+        const code = prompt("Code PIN Admin (défaut : 1234) :");
+        if (code !== ADMIN_PIN) return alert("Code PIN incorrect !");
+      }
+      adminActive = !adminActive;
+      document.body.classList.toggle('admin-mode', adminActive);
+      document.getElementById('openAddModalBtn').style.display = adminActive ? 'flex' : 'none';
+      document.getElementById('adminToggleBtn').style.borderColor = adminActive ? 'var(--success)' : 'var(--border)';
+      showToast(adminActive ? "Mode Admin Activé ⚡" : "Mode Admin Désactivé");
+    }
+
+    function openProductForm(editId = null) {
+      document.getElementById('editProdId').value = editId || '';
+      if (editId) {
+        const p = products.find(item => item.id === editId);
+        document.getElementById('adminFormTitle').innerText = "✏️ MODIFIER PRODUIT";
+        document.getElementById('pName').value = p.name;
+        document.getElementById('pCat').value = p.category;
+        document.getElementById('pSpecs').value = p.specs;
+        document.getElementById('pDesc').value = p.desc || '';
+        document.getElementById('pRating').value = p.rating || 4.8;
+        document.getElementById('pPrice').value = p.price;
+        document.getElementById('pOldPrice').value = p.oldPrice || '';
+        document.getElementById('pImageUrl').value = p.img.startsWith('data:') ? '' : p.img;
+      } else {
+        document.getElementById('adminFormTitle').innerText = "➕ NOUVEAU PRODUIT";
+        document.querySelector('#adminOverlay form').reset();
+        document.getElementById('pRating').value = 4.8;
+      }
+      toggleDrawer('adminOverlay');
+    }
+
+    function saveProductForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editProdId').value;
+      const name = document.getElementById('pName').value;
+      const category = document.getElementById('pCat').value;
+      const specs = document.getElementById('pSpecs').value;
+      const desc = document.getElementById('pDesc').value;
+      const rating = Math.min(5, Math.max(1, Number(document.getElementById('pRating').value) || 4.8));
+      const price = Number(document.getElementById('pPrice').value);
+      const oldPrice = Number(document.getElementById('pOldPrice').value) || null;
+      const fileInput = document.getElementById('pImageFile');
+      const urlInput = document.getElementById('pImageUrl').value;
+
+      const finalize = (imgSrc) => {
+        if (editId) {
+          const idx = products.findIndex(p => p.id === Number(editId));
+          if (idx > -1) {
+            products[idx] = { ...products[idx], name, category, specs, desc, rating, price, oldPrice, img: imgSrc || products[idx].img };
+          }
+          showToast("Produit modifié ✔");
+        } else {
+          products.unshift({
+            id: Date.now(),
+            name, category, specs, desc, rating, reviews: 12, price, oldPrice,
+            img: imgSrc || "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80"
+          });
+          showToast("Produit ajouté ✔");
+        }
+        saveData();
+        applyFilters();
+        toggleDrawer('adminOverlay');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => finalize(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalize(urlInput);
+      }
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Supprimer ce produit ?")) return;
+      products = products.filter(p => p.id !== id);
+      saveData();
+      applyFilters();
+      showToast("Produit supprimé");
+    }
+
+    function resetCatalog() {
+      if (!confirm("Restaurer le catalogue par défaut ?")) return;
+      forceReloadCatalogImages();
+      toggleDrawer('adminOverlay');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return alert("Ajoutez au moins un produit au panier !");
+      const name = document.getElementById('clientName').value.trim() || "Client";
+      const city = document.getElementById('clientCity').value.trim() || "Non précisée";
+
+      let message = `Bonjour *ELECTRO PC*, je souhaite commander :%0A%0A`;
+      message += `👤 *Client :* ${name}%0A`;
+      message += `📍 *Ville :* ${city}%0A%0A`;
+      message += `🛒 *Configuration / Produits :*%0A`;
+
+      let total = 0;
+      cart.forEach(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        message += `- ${item.name} (x${item.qty}) = ${sub} DH%0A`;
+      });
+
+      message += `%0A💰 *Total : ${total.toLocaleString()} DH*`;
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${message}`, '_blank');
+    }
+
+    renderHwOptionBanners();
+    applyFilters();
+    updateCartUI();
+    updateWishUI();
+  </script>
+</body>
+</html>
